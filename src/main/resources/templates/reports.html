@@ -25,6 +25,12 @@
         <div th:if="${reports.isEmpty()}" class="no-reports">
             <p>No verified reports yet.</p>
         </div>
+
+        <div class="sort-controls" th:if="${!reports.isEmpty()}">
+            <span>Sort by:</span>
+            <a th:href="@{/reports(sort='desc')}" th:classappend="${sort == 'desc' ? 'active' : ''}">Newest First</a>
+            <a th:href="@{/reports(sort='asc')}" th:classappend="${sort == 'asc' ? 'active' : ''}">Oldest First</a>
+        </div>
         
         <div class="reports-list" th:if="${!reports.isEmpty()}">
             <div class="report-card" th:each="report : ${reports}">

@@ -16,7 +16,10 @@ public class FakeNewsReportService {
     @Autowired
     private FakeNewsReportRepository reportRepository;
 
-    public List<FakeNewsReport> getApprovedReports() {
+    public List<FakeNewsReport> getApprovedReports(String sortDirection) {
+        if ("asc".equalsIgnoreCase(sortDirection)) {
+            return reportRepository.findByApprovedTrueOrderByApprovedAtAsc();
+        }
         return reportRepository.findByApprovedTrueOrderByApprovedAtDesc();
     }
 

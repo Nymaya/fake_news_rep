@@ -21,7 +21,7 @@ public class AdminController {
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
         List<FakeNewsReport> pendingReports = reportService.getPendingReports();
-        List<FakeNewsReport> approvedReports = reportService.getApprovedReports();
+        List<FakeNewsReport> approvedReports = reportService.getApprovedReports("desc");
         
         model.addAttribute("pendingReports", pendingReports);
         model.addAttribute("approvedReports", approvedReports);
