@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import org.springframework.web.bind.annotation.RequestParam;
+
 import java.util.List;
 
 @Controller
@@ -23,15 +25,16 @@ public class HomeController {
 
     @GetMapping("/")
     public String home(Model model) {
-        List<FakeNewsReport> reports = reportService.getApprovedReports();
+        List<FakeNewsReport> reports = reportService.getApprovedReports("desc");
         model.addAttribute("reports", reports);
         return "index";
     }
 
     @GetMapping("/reports")
-    public String reports(Model model) {
-        List<FakeNewsReport> reports = reportService.getApprovedReports();
+    public String reports(Model model, @RequestParam(defaultValue = "desc") String sort) {
+        List<FakeNewsReport> reports = reportService.getApprovedReports(sort);
         model.addAttribute("reports", reports);
+        model.addAttribute("sort", sort);
         return "reports";
     }
 

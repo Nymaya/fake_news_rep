@@ -308,6 +308,30 @@ main {
     margin-top: 2rem;
 }
 
+.sort-controls {
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sort-controls span {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.sort-controls a {
+    color: #3498db;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+.sort-controls a.active {
+    font-weight: bold;
+    background-color: #ecf0f1;
+}
+
 .reports-list {
     display: flex;
     flex-direction: column;

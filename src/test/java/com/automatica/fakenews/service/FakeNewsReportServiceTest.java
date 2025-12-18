@@ -85,30 +85,39 @@ class FakeNewsReportServiceTest {
     }
 
     @Test
-    void testGetApprovedReports_DelegatesToRepository() {
+    void testGetApprovedReports_SortsDescending() {
         // Given
         FakeNewsReport report1 = new FakeNewsReport();
-        report1.setId(1L);
-        report1.setNewsSource("Source 1");
-        report1.setApproved(true);
-
         FakeNewsReport report2 = new FakeNewsReport();
-        report2.setId(2L);
-        report2.setNewsSource("Source 2");
-        report2.setApproved(true);
-
         List<FakeNewsReport> approvedReports = Arrays.asList(report1, report2);
         when(reportRepository.findByApprovedTrueOrderByApprovedAtDesc()).thenReturn(approvedReports);
 
         // When
-        List<FakeNewsReport> result = reportService.getApprovedReports();
+        List<FakeNewsReport> result = reportService.getApprovedReports("desc");
 
         // Then
         assertNotNull(result);
         assertEquals(2, result.size());
-        assertTrue(result.get(0).isApproved());
-        assertTrue(result.get(1).isApproved());
-        verify(reportRepository, times(1)).findByApprovedTrueOrderByApprovedAtDesc();
+        verify(reportRepository).findByApprovedTrueOrderByApprovedAtDesc();
+        verify(reportRepository, never()).findByApprovedTrueOrderByApprovedAtAsc();
+    }
+
+    @Test
+    void testGetApprovedReports_SortsAscending() {
+        // Given
+        FakeNewsReport report1 = new FakeNewsReport();
+        FakeNewsReport report2 = new FakeNewsReport();
+        List<FakeNewsReport> approvedReports = Arrays.asList(report1, report2);
+        when(reportRepository.findByApprovedTrueOrderByApprovedAtAsc()).thenReturn(approvedReports);
+
+        // When
+        List<FakeNewsReport> result = reportService.getApprovedReports("asc");
+
+        // Then
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        verify(reportRepository).findByApprovedTrueOrderByApprovedAtAsc();
+        verify(reportRepository, never()).findByApprovedTrueOrderByApprovedAtDesc();
     }
 
     @Test
